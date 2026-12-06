@@ -1,0 +1,10 @@
+﻿.env
+.env.prod
+.git
+.gitignore
+__pycache__
+*.pyc
+media/
+staticfiles/
+docker-compose*.yml
+Makefile
