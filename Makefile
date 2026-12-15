@@ -66,3 +66,6 @@ prod-migrate:
 
 prod-collectstatic:
 	docker compose -f $(PROD_FILE) run --rm django python manage.py collectstatic --noinput
+
+prod-logs-nginx:
+	docker compose -f $(PROD_FILE) logs -f nginx
