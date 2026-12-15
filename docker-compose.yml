@@ -40,9 +40,9 @@ services:
     environment:
       DJANGO_SETTINGS_MODULE: backend.settings
       PYTHONUNBUFFERED: 1
-      DEBUG: "true"
+      DEBUG: "True"
     env_file:
-      - .env
+      - .env.local
     depends_on:
       db:
         condition: service_healthy

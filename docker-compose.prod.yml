@@ -38,8 +38,6 @@ services:
     volumes:
       - static_volume:/app/staticfiles
       - media_volume:/app/media
-    ports:
-      - "8000:8000"
     environment:
       DJANGO_SETTINGS_MODULE: backend.settings
       PYTHONUNBUFFERED: 1
@@ -54,24 +52,38 @@ services:
       - shop-net
   next:
     build:
-      context: ../frontend  # Путь к папке с фронтендом
+      context: ../frontend
       dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_MEDIA_URL: http://localhost
+        NEXT_PUBLIC_API_URL: http://localhost/api
     container_name: shop_next
     restart: unless-stopped
-    ports:
-      - "3000:3000"
     environment:
-      # Переопределяем переменные из Dockerfile для продакшена
-      # Для клиентского кода (браузер)
       API_URL: http://django:8000/api
-      # Привязка прод-сервера ко всем интерфейсам
       HOSTNAME: 0.0.0.0
     depends_on:
       django:
         condition: service_started
     networks:
       - shop-net
-
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: shop_nginx
+    restart: unless-stopped
+    environment:
+      - ADMIN_URL=${ADMIN_URL}
+    ports:
+      - "80:80"
+    volumes:
+      - media_volume:/var/www/media:ro
+      - static_volume:/var/www/static:ro
+      - ./nginx/templates:/etc/nginx/templates:ro
+    depends_on:
+      - django
+      - next
+    networks:
+      - shop-net
 volumes:
   pgdata:
   redisdata:
