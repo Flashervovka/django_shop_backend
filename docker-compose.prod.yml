@@ -55,8 +55,10 @@ services:
       context: ../frontend
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_MEDIA_URL: http://localhost
-        NEXT_PUBLIC_API_URL: http://localhost/api
+        NEXT_PUBLIC_MEDIA_URL: ${NEXT_PUBLIC_MEDIA_URL}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+        # NEXT_PUBLIC_MEDIA_URL: http://localhost
+        # NEXT_PUBLIC_API_URL: http://localhost/api
     container_name: shop_next
     restart: unless-stopped
     environment:
